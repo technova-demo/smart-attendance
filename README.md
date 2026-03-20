@@ -14,6 +14,20 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 ```
 
+## Enroll a participant
+
+```bash
+python -m smart_attendance.enroll "Asha Menon"
+```
+
+The command asks whether the participant agreed, and then takes 40 photos in about 15 seconds. The
+participant should look at the camera and move the head a little.
+
+## Photos and privacy
+
+- Only participants who agree to the photos are enrolled.
+- The photos stay on the laptop at the door. Git ignores them.
+
 ## Test it
 
 ```bash
