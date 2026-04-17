@@ -1,5 +1,6 @@
 """The network that recognizes the participants."""
 
+import numpy as np
 import tensorflow as tf
 
 from smart_attendance.faces import FACE_SIZE
@@ -39,3 +40,17 @@ def save_network(network: tf.keras.Model, names: list[str]) -> None:
     NETWORK_FILE.parent.mkdir(exist_ok=True)
     network.save(NETWORK_FILE)
     NAMES_FILE.write_text("\n".join(names) + "\n", encoding="utf-8")
+
+
+def load_network() -> tuple[tf.keras.Model, list[str]]:
+    """Load the saved network and the participants that its outputs stand for."""
+    names = NAMES_FILE.read_text(encoding="utf-8").splitlines()
+    return tf.keras.models.load_model(NETWORK_FILE), names
+
+
+def recognize_face(network: tf.keras.Model, names: list[str], face: np.ndarray) -> str:
+    """Give the participant with the highest probability."""
+    # The network takes a list of pictures, here with one gray picture in it. For a single one,
+    # calling the network is faster than predict().
+    [probabilities] = network(face[np.newaxis, :, :, np.newaxis], training=False).numpy()
+    return names[probabilities.argmax()]

@@ -34,11 +34,19 @@ python -m smart_attendance.train
 This keeps a fifth of the photos for measuring the network. They were taken within the same few
 seconds as the others, so expect more mistakes at the door than `val_accuracy` suggests.
 
+## Use it at the door
+
+```bash
+python -m smart_attendance.door
+```
+
+This signs every participant in who comes to the camera, once a day. Stop it with Ctrl+C.
+
 ## Photos and privacy
 
 - Only participants who agree to the photos are enrolled.
-- The photos and the network that learned from them stay on the laptop at the door. Git ignores
-  both.
+- The photos, the network that learned from them and the attendance stay on the laptop at the
+  door. Git ignores all three.
 
 ## Test it
 
@@ -50,5 +58,5 @@ The tests draw their faces, so they need no camera and no photos.
 
 ## Status
 
-- [ ] Recognize the participants at the door
+- [x] Recognize the participants at the door
 - [ ] A page that shows who is here today

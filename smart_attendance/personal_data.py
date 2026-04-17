@@ -8,3 +8,4 @@ PHOTOS_FOLDER = Path("photos")
 NETWORK_FILE = Path("models/participants.h5")
 # The network answers with a probability per participant, in the order of this list.
 NAMES_FILE = Path("models/participants.txt")
+ATTENDANCE_FILE = Path("attendance.db")
