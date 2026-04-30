@@ -36,11 +36,15 @@ seconds as the others, so expect more mistakes at the door than `val_accuracy` s
 
 ## Use it at the door
 
+Run these two side by side:
+
 ```bash
 python -m smart_attendance.door
+flask --app smart_attendance.page run
 ```
 
-This signs every participant in who comes to the camera, once a day. Stop it with Ctrl+C.
+The first one signs every participant in who comes to the camera, once a day. The second one shows
+who is here today, on a page at http://127.0.0.1:5000. Stop them with Ctrl+C.
 
 ## Photos and privacy
 
@@ -59,4 +63,4 @@ The tests draw their faces, so they need no camera and no photos.
 ## Status
 
 - [x] Recognize the participants at the door
-- [ ] A page that shows who is here today
+- [x] A page that shows who is here today
