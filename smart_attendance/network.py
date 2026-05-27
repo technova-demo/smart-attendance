@@ -48,9 +48,11 @@ def load_network() -> tuple[tf.keras.Model, list[str]]:
     return tf.keras.models.load_model(NETWORK_FILE), names
 
 
-def recognize_face(network: tf.keras.Model, names: list[str], face: np.ndarray) -> str:
-    """Give the participant with the highest probability."""
+def recognize_face(
+    network: tf.keras.Model, names: list[str], face: np.ndarray
+) -> tuple[str, float]:
+    """Give the participant with the highest probability, and that probability."""
     # The network takes a list of pictures, here with one gray picture in it. For a single one,
     # calling the network is faster than predict().
     [probabilities] = network(face[np.newaxis, :, :, np.newaxis], training=False).numpy()
-    return names[probabilities.argmax()]
+    return names[probabilities.argmax()], float(probabilities.max())

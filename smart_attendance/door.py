@@ -17,8 +17,8 @@ def main() -> None:
     sightings = Sightings()
     print("Ready to sign participants in")
     for picture in read_pictures():
-        names_in_picture = {recognize_face(network, names, face) for face in cut_out_faces(picture)}
-        for name in sightings.add_picture(names_in_picture):
+        answers = [recognize_face(network, names, face) for face in cut_out_faces(picture)]
+        for name in sightings.add_picture(answers):
             if sign_in(name, datetime.now()):
                 print(f"{name} is here")
 
