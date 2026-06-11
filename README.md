@@ -48,7 +48,7 @@ who is here today, on a page at http://127.0.0.1:5000. Stop them with Ctrl+C.
 
 ## Photos and privacy
 
-- Only participants who agree to the photos are enrolled.
+- Only participants who agree to the photos are enrolled. The others type their name on the page.
 - The photos, the network that learned from them and the attendance stay on the laptop at the
   door. Git ignores all three.
 
@@ -64,3 +64,4 @@ The tests draw their faces, so they need no camera and no photos.
 
 - [x] Recognize the participants at the door
 - [x] A page that shows who is here today
+- [x] Sign in without photos
