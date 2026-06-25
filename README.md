@@ -52,6 +52,14 @@ who is here today, on a page at http://127.0.0.1:5000. Stop them with Ctrl+C.
 - The photos, the network that learned from them and the attendance stay on the laptop at the
   door. Git ignores all three.
 
+This deletes the photos of a participant, and the network that learned from them:
+
+```bash
+python -m smart_attendance.forget "Asha Menon"
+```
+
+Train the network again afterwards.
+
 ## Test it
 
 ```bash
@@ -65,3 +73,4 @@ The tests draw their faces, so they need no camera and no photos.
 - [x] Recognize the participants at the door
 - [x] A page that shows who is here today
 - [x] Sign in without photos
+- [x] Delete the photos of a participant who asks for it
