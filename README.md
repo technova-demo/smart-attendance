@@ -46,6 +46,15 @@ flask --app smart_attendance.page run
 The first one signs every participant in who comes to the camera, once a day. The second one shows
 who is here today, on a page at http://127.0.0.1:5000. Stop them with Ctrl+C.
 
+## How it decides
+
+1. OpenCV finds the faces in a camera picture and cuts them out.
+2. A small TensorFlow network gives a probability for each participant.
+3. A participant is signed in after five pictures in a row, each with a probability of at least 90%.
+
+The network knows only the participants, and some visitors get a high probability too. Until that
+is solved (#6), somebody has to look at the list after each course.
+
 ## Photos and privacy
 
 - Only participants who agree to the photos are enrolled. The others type their name on the page.
@@ -74,3 +83,6 @@ The tests draw their faces, so they need no camera and no photos.
 - [x] A page that shows who is here today
 - [x] Sign in without photos
 - [x] Delete the photos of a participant who asks for it
+- [ ] Tell visitors from participants (#6)
+- [ ] A newer TensorFlow (#7)
+- [ ] A list of the attendance for the course office (#8)
